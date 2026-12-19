@@ -48,8 +48,8 @@ async def main():
 
     tasks = [Task(data=None)]
     #tasks = [Task(data=x) for x in range(3)]
-
-    async with Golem(budget=1e-12,network="mainnet", subnet_tag="public-beta", strategy=MyStrategy()) as golem:
+    async with Golem(budget=0.1, network="mainnet", subnet_tag="public-beta", strategy=MyStrategy()) as golem:
+    # async with Golem(budget=1e-12, subnet_tag="devnet-beta.2", strategy=MyStrategy()) as golem:
         async for completed in golem.execute_tasks(worker, tasks, payload=package):
             print(completed.result.stdout)
             print(completed.id)

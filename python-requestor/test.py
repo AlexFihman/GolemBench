@@ -82,12 +82,13 @@ async def worker(context: WorkContext, tasks: AsyncIterable[Task]):
 
 async def main():
     package = await vm.repo(
-        image_hash="dc2b2a34df7c6a00f824cebef74379c4c73e4dba1f8e8d0cd139fe36",
+        # image_hash="dc2b2a34df7c6a00f824cebef74379c4c73e4dba1f8e8d0cd139fe36",
+	    image_hash="8356a4593cfc95f8cdba8c52be081dbd5b22c836ea1a3ac36cb1e50e",
     )
 
     tasks = [Task(data=None)]
 
-    async with Golem(budget=5.0e-2,network="mainnet", subnet_tag="public-beta", strategy=MyStrategy()) as golem:
+    async with Golem(budget=5.0e-2, subnet_tag="devnet-beta.2", strategy=MyStrategy()) as golem:
         async for completed in golem.execute_tasks(worker, tasks, payload=package):
             print(completed.result)
 
